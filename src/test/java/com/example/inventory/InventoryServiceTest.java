@@ -1,29 +1,52 @@
 
 package com.example.inventory;
 
-public class InventoryService {
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-    private int stock;
-    private int reorderLevel;
+public class InventoryServiceTest {
 
-    public InventoryService(int stock, int reorderLevel) {
-        this.stock = stock;
-        this.reorderLevel = reorderLevel;
+    @Test
+    public void testShipReducesStock() {
+
+        InventoryService inventory =
+            new InventoryService(20, 10);
+
+        inventory.ship(12);
+
+        assertEquals(8, inventory.getStock());
     }
 
-    public void ship(int quantity) {
-        if (quantity <= stock) {
-            stock -= quantity;
-        } else {
-            System.out.println("Insufficient stock!");
-        }
+    @Test
+    public void testNeedsReorder() {
+
+        InventoryService inventory =
+            new InventoryService(20, 10);
+
+        inventory.ship(12);
+
+        assertTrue(inventory.needsReorder());
     }
 
-    public int getStock() {
-        return stock;
+    @Test
+    public void testNoReorderRequired() {
+
+        InventoryService inventory =
+            new InventoryService(20, 10);
+
+        inventory.ship(5);
+
+        assertFalse(inventory.needsReorder());
     }
 
-    public boolean needsReorder() {
-        return stock <= reorderLevel;
+    @Test
+    public void testInsufficientStock() {
+
+        InventoryService inventory =
+            new InventoryService(20, 10);
+
+        inventory.ship(25);
+
+        assertEquals(20, inventory.getStock());
     }
 }
