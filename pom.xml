@@ -1,0 +1,6 @@
+<distributionManagement>
+    <repository>
+        <id>jfrog-releases</id>
+        <url>https://http://18.60.254.199:8082/artifactory/maven-local/</url>
+    </repository>
+</distributionManagement>
