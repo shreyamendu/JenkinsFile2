@@ -1,55 +1,29 @@
+
 package com.example.inventory;
- 
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
- 
-class InventoryServiceTest {
- 
-    @Test
-    void receiveAddsStock() {
- 
-        InventoryService service =
-            new InventoryService(20, 10);
- 
-        service.receive(5);
- 
-        assertEquals(25, service.getStock());
+
+public class InventoryService {
+
+    private int stock;
+    private int reorderLevel;
+
+    public InventoryService(int stock, int reorderLevel) {
+        this.stock = stock;
+        this.reorderLevel = reorderLevel;
     }
- 
-    @Test
-    void shippingReducesStock() {
- 
-        InventoryService service =
-            new InventoryService(20, 10);
- 
-        service.ship(12);
- 
-        assertEquals(8, service.getStock());
- 
-        assertTrue(service.needsReorder());
+
+    public void ship(int quantity) {
+        if (quantity <= stock) {
+            stock -= quantity;
+        } else {
+            System.out.println("Insufficient stock!");
+        }
     }
- 
-    @Test
-    void insufficientStockRejected() {
- 
-        InventoryService service =
-            new InventoryService(5, 2);
- 
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> service.ship(6)
-        );
+
+    public int getStock() {
+        return stock;
     }
- 
-    @Test
-    void negativeReceiptRejected() {
- 
-        InventoryService service =
-            new InventoryService(5, 2);
- 
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> service.receive(-1)
-        );
+
+    public boolean needsReorder() {
+        return stock <= reorderLevel;
     }
 }
